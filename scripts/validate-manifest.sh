@@ -48,12 +48,12 @@ done < <(grep -E "^\s+-\s+kind:" "$MANIFEST")
 # ── scripts paths exist on disk ───────────────────────────────────────────────
 in_scripts=0
 while IFS= read -r line; do
-  if echo "$line" | grep -qE "^    scripts:"; then
+  if grep -qE "^    scripts:" <<< "$line"; then
     in_scripts=1
     continue
   fi
   if [ "$in_scripts" -eq 1 ]; then
-    if echo "$line" | grep -qE "^      -"; then
+    if grep -qE "^      -" <<< "$line"; then
       script_path="${line#*- }"
       script_path="${script_path//\"/}"
       script_path="$(echo "$script_path" | tr -d '[:space:]')"
